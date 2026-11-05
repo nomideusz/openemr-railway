@@ -6,7 +6,7 @@
 
 ## About Hosting OpenEMR
 
-This template runs OpenEMR (7.0.4) next to a MySQL 8 service. First boot is fully automatic: OpenEMR creates its database and application user via the generated root credentials, then sets up the admin account from the `OE_USER` / `OE_PASS` template variables — no installer wizard. Patient documents, site configuration, and uploads persist on a volume at `/var/www/localhost/htdocs/openemr/sites`; everything else lives in MySQL (volume-backed as well). Railway terminates TLS at the edge, so the app serves plain HTTP internally.
+This template runs OpenEMR (8.5.0) next to a MySQL 8 service. First boot is fully automatic: OpenEMR creates its database and application user via the generated root credentials, then sets up the admin account from the `OE_USER` / `OE_PASS` template variables — no installer wizard. Patient documents, site configuration, and uploads persist on a volume at `/var/www/localhost/htdocs/openemr/sites`; everything else lives in MySQL (volume-backed as well). Railway terminates TLS at the edge, so the app serves plain HTTP internally.
 
 ## Common Use Cases
 
@@ -36,6 +36,7 @@ Notes:
 
 - First boot takes a few minutes while OpenEMR installs its database — watch the deploy logs; the service is ready when Apache logs "resuming normal operations".
 - **Compliance is your responsibility.** Railway does not advertise HIPAA BAAs — for US production use with real PHI, verify your obligations first. For practices outside the US, for GDPR-style self-hosting, or for staging/training instances, this template is a direct fit.
+- **Upgrading from 7.0.4 to 8.5.0.** The upgrade runs by itself on the first boot of the new version and takes about 4 minutes. It changes the database and can't be undone by going back to the old image, so back up both volumes first. 8.5.0 fixes Critical security holes, including unauthenticated patient access through OAuth and remote code execution.
 - Back up both volumes (sites + MySQL). OpenEMR's built-in backup lives in Administration → Backup.
 
 ## Why Deploy OpenEMR on Railway?
