@@ -1,4 +1,5 @@
-FROM openemr/openemr:8.5.0
+# The 8.6.0 tag is rebuilt daily, so it's pinned by digest (the 12-17 build). 8.7.0 is the dev line.
+FROM openemr/openemr:8.6.0@sha256:3c43c7f42c9a63abee1d452f20d73df0c07e3191d0fe7cfbcd91a1d2e7821c3a
 
 # Pristine copy of sites/ — the entrypoint seeds Railway's empty volume
 # from it on first boot (Railway volumes don't auto-copy image content).
